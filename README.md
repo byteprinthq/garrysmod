@@ -3,7 +3,7 @@
 Everything a Garry's Mod server needs, on one page: Lua errors in plain words, every important setting as a form, addons from the Workshop and from
 GitHub, what players download, game modes, maps, players and bans, admins, copies of the data and planned restarts.
 
-Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/byteprinthq): extensions and a new look for Pterodactyl v2.
+Made by [Zrzur](https://zrzur.com), part of [Bloxent](https://github.com/bloxent): extensions and a new look for Pterodactyl v2.
 
 ![The overview of a Garry's Mod server: map, players, memory, what needs attention and Lua errors](art/page.webp)
 
@@ -91,13 +91,13 @@ Money, ranks and bans can be copied and brought back. Restarts come at fixed tim
 
 ## Install
 
-    byp install https://github.com/byteprinthq/garrysmod
+    blx install https://github.com/bloxent/garrysmod
 
-You need Pterodactyl v2 and [byp](https://github.com/byteprinthq/byteprint). Without byp: take the `.byp` file from the newest release, rename it to
+You need Pterodactyl v2 and [blx](https://github.com/bloxent/bloxent). Without blx: take the `.blx` file from the newest release, rename it to
 `.pteroext` and upload it under Admin, Extensions. The queue worker and the scheduler of the panel have to run, as the panel itself needs them.
 
 Seven languages: English, Arabic, German, French, Spanish, Russian, Chinese. The panel takes the word in its menu from the package, so that one stays
-English unless the extension [Languages](https://github.com/byteprinthq/languages) is installed.
+English unless the extension [Languages](https://github.com/bloxent/languages) is installed.
 
 ## Rights
 
@@ -182,7 +182,7 @@ Other limits:
 
 ## Remove it
 
-    byp remove garrysmod
+    blx remove garrysmod
 
 This also clears its tables in the panel's database. Settings, addons, maps and everything else of the server stay. So does the folder `.gmod-panel`
 with the copies of the data, and `garrysmod/addons_off`. Delete them when you no longer need them.
@@ -193,11 +193,11 @@ with the copies of the data, and `garrysmod/addons_off`. Delete them when you no
 
 ## Tests
 
-    bash tests/run.sh byteprint-live1        words of the page, units, the schedule, then every route on a real panel and node with a pretended game, and a node in trouble
+    bash tests/run.sh <panel>        words of the page, units, the schedule, then every route on a real panel and node with a pretended game, and a node in trouble
 
 ## Made by Zrzur
 
-This is part of [Byteprint](https://github.com/byteprinthq), a volunteer project by [Zrzur](https://zrzur.com/), the open-source group chat for friends and communities.
+This is part of [Bloxent](https://github.com/bloxent), a volunteer project by [Zrzur](https://zrzur.com/), the open-source group chat for friends and communities.
 Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zrzur).
 
 ## Licence
@@ -211,3 +211,5 @@ Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zr
 - Parts that came from others keep their own licence. They are named in the file.
 
 The source is open to read; it is not "open source" in the sense of the Open Source Initiative, because of the third point.
+
+The line "Bloxent by Zrzur" has to stay visible. Where it is removed or hidden, the extensions of Bloxent stop until it is back. The panel, its servers and its files are not touched, and nothing is sent to us. Other changes to the code are allowed as the license says.
