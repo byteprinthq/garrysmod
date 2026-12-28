@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "games": ["garrysmod"],
+  "tab": "overview",
+  "closing": "stays",
+  "limits": {}
+}

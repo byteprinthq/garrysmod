@@ -1,0 +1,735 @@
+/* Your classes start with gmodx- so they never touch the panel's. The colours are the panel's, so every theme fits. */
+@import 'tailwindcss/theme.css' layer(theme) prefix(gmodx);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(gmodx);
+@import '@pterodactyl/sdk/theme.css';
+
+/* The panel's quiet colour is hard to read on its cards. With a part of the text colour in it, it reaches 4.5 to 1 in dark and in light. */
+.gmodx-page,
+.gmodx-ask {
+    --gmodx-quiet: color-mix(in oklab, var(--muted-foreground) 22%, var(--foreground));
+    --gmodx-bad: color-mix(in oklab, var(--destructive) 20%, var(--foreground));
+}
+.light :is(.gmodx-page, .gmodx-ask) {
+    --gmodx-bad: color-mix(in oklab, var(--destructive) 60%, var(--foreground));
+}
+.gmodx-page :is(button, h2, h3, h4),
+[role='dialog'][data-garrysmod] :is(button, h2, h3, h4) {
+    letter-spacing: normal;
+    text-transform: none;
+}
+.gmodx-page [role='alert']:has(> svg, > * > svg) {
+    background: none;
+}
+.gmodx-page .gmodx-text,
+[role='dialog'][data-garrysmod] .gmodx-text {
+    border-color: var(--border);
+    background: none;
+    color: var(--foreground);
+}
+
+.gmodx-page,
+.gmodx-stack,
+.gmodx-ask {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+}
+/* Cards of the panel keep their own box; what is in them gets room. */
+.gmodx-stack > * > * {
+    min-width: 0;
+}
+.gmodx-stack :is(.gmodx-quiet, label) + :is(div, ul, ol, form, input, button, p) {
+    margin-top: 0.5rem;
+}
+.gmodx-stack :is(.gmodx-list, .gmodx-items, .gmodx-presets, .gmodx-picks, .gmodx-order) + button,
+.gmodx-stack :is(.gmodx-list, .gmodx-presets) + form {
+    margin-top: 0.75rem;
+}
+.gmodx-two {
+    display: grid;
+    gap: 1rem;
+    align-items: start;
+}
+.gmodx-two > * {
+    min-width: 0;
+}
+@media (min-width: 1100px) {
+    .gmodx-two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+.gmodx-part {
+    animation: gmodx-in 160ms ease-out;
+}
+@keyframes gmodx-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+}
+
+.gmodx-tabs {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: none;
+}
+.gmodx-tab {
+    position: relative;
+    flex: none;
+    min-height: 2.75rem;
+    color: var(--gmodx-quiet);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 140ms ease-out, transform 140ms ease-out;
+}
+.gmodx-tab::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--primary);
+    opacity: 0;
+    transform: scaleX(0.5);
+    transition: opacity 160ms ease-out, transform 160ms ease-out;
+}
+.gmodx-tab:hover,
+.gmodx-tab[aria-selected='true'] {
+    color: var(--foreground);
+}
+.gmodx-tab[aria-selected='true']::after {
+    opacity: 1;
+    transform: none;
+}
+
+.gmodx-quiet {
+    color: var(--gmodx-quiet);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+.gmodx-wrong {
+    color: var(--gmodx-bad);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+.gmodx-link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.gmodx-dot {
+    display: inline-block;
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-inline-end: 0.5rem;
+    border-radius: 50%;
+    background: var(--muted-foreground);
+}
+.gmodx-dot-good {
+    background: #3fb27f;
+}
+.gmodx-dot-warn {
+    background: #d99a2b;
+}
+.gmodx-dot-bad {
+    background: var(--destructive);
+}
+.gmodx-problem,
+.gmodx-bar,
+.gmodx-row,
+.gmodx-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+.gmodx-bar > :is(input, div):first-child,
+.gmodx-bar > input {
+    flex: 1 1 14rem;
+    width: auto;
+    min-width: 0;
+}
+.gmodx-grow {
+    flex: 1 1 10rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.gmodx-grow > .gmodx-tag {
+    margin-inline-start: 0.75rem;
+}
+.gmodx-waiting {
+    display: flex;
+    justify-content: center;
+    padding-block: 2.5rem;
+}
+.gmodx-tag {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.8125rem;
+    color: var(--gmodx-quiet);
+}
+.gmodx-number {
+    min-width: 1.75rem;
+    color: var(--gmodx-quiet);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Small quiet buttons and the ones that are only a sign */
+.gmodx-small,
+.gmodx-picks button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    max-width: 100%;
+    padding-inline: 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--foreground);
+    font-size: 0.875rem;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    transition: border-color 140ms ease-out, transform 140ms ease-out, opacity 140ms ease-out;
+}
+.gmodx-stack > .gmodx-small {
+    align-self: start;
+}
+.gmodx-small:hover:enabled,
+.gmodx-picks button:hover:enabled,
+.gmodx-presets button:hover:enabled {
+    border-color: var(--muted-foreground);
+}
+.gmodx-small:active:enabled,
+.gmodx-picks button:active:enabled,
+.gmodx-presets button:active:enabled,
+.gmodx-plain:active:enabled {
+    transform: scale(0.97);
+}
+.gmodx-small:disabled,
+.gmodx-picks button:disabled,
+.gmodx-presets button:disabled,
+.gmodx-plain:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+.gmodx-picks button[aria-pressed='true'],
+.gmodx-presets button[aria-pressed='true'] {
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+}
+.gmodx-picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.gmodx-plain {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--gmodx-quiet);
+    cursor: pointer;
+    transition: color 140ms ease-out, transform 140ms ease-out;
+}
+.gmodx-plain:hover:enabled {
+    color: var(--foreground);
+}
+.gmodx-plain svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Choices as cards: presets and the parts of the world */
+.gmodx-presets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+    gap: 0.75rem;
+}
+.gmodx-presets button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.625rem;
+    background: none;
+    color: var(--foreground);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    text-align: start;
+    cursor: pointer;
+    transition: border-color 140ms ease-out, transform 140ms ease-out, opacity 140ms ease-out;
+}
+
+/* Lists */
+.gmodx-list li,
+.gmodx-order li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-block: 0.375rem;
+    border-top: 1px solid var(--border);
+}
+.gmodx-list li:first-child,
+.gmodx-order li:first-child,
+.gmodx-items li:first-child {
+    border-top: 0;
+}
+.gmodx-list .gmodx-dot {
+    margin: 0;
+}
+.gmodx-list li > span:not([class]) {
+    flex: 1 1 12rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.gmodx-order li {
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+}
+.gmodx-items li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-block: 0.75rem;
+    border-top: 1px solid var(--border);
+}
+.gmodx-head .gmodx-grow {
+    display: flex;
+    flex-direction: column;
+}
+.gmodx-scroll {
+    max-height: 45vh;
+    overflow-y: auto;
+    /* Room for the ring around the button in focus. */
+    margin: -0.25rem;
+    padding: 0.25rem;
+}
+.gmodx-list strong {
+    font-weight: 600;
+}
+.gmodx-was {
+    font-size: 0.875rem;
+    color: var(--gmodx-quiet);
+}
+.gmodx-level {
+    min-width: 9rem;
+}
+.gmodx-diff h4 {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+.gmodx-diff p {
+    overflow-wrap: anywhere;
+}
+
+/* The overview: four facts in a row, two on a phone */
+.gmodx-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr));
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--card);
+    overflow: hidden;
+}
+.gmodx-facts > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    min-width: 0;
+    padding: 1rem 1.25rem;
+    /* A line between neighbours, whatever the number of columns. */
+    box-shadow: -1px 0 0 var(--border), 0 -1px 0 var(--border);
+}
+.gmodx-facts dt {
+    color: var(--gmodx-quiet);
+    font-size: 0.875rem;
+}
+.gmodx-facts dd {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* The sandbox form */
+.gmodx-group {
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--card);
+}
+.gmodx-group h3 button {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 3.25rem;
+    padding-inline: 1.25rem;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: start;
+    cursor: pointer;
+}
+.gmodx-fields {
+    padding-inline: 1.25rem;
+    animation: gmodx-in 160ms ease-out;
+}
+.gmodx-field {
+    display: grid;
+    gap: 0.5rem 1.5rem;
+    padding-block: 0.875rem;
+    border-top: 1px solid var(--border);
+}
+@media (min-width: 720px) {
+    .gmodx-field {
+        grid-template-columns: minmax(0, 1fr) 15rem;
+        align-items: start;
+    }
+}
+.gmodx-about {
+    min-width: 0;
+}
+.gmodx-about label {
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+}
+.gmodx-control {
+    min-width: 0;
+}
+.gmodx-control input {
+    width: 100%;
+}
+
+/* What is not saved yet stays in reach */
+.gmodx-save {
+    position: sticky;
+    bottom: 0.75rem;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--primary);
+    border-radius: 0.75rem;
+    background: var(--card);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
+}
+.gmodx-save > span:first-child {
+    margin-inline-end: auto;
+}
+.gmodx-code,
+.gmodx-answer {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.8125rem;
+}
+.gmodx-answer {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-block: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gmodx-page *,
+    .gmodx-ask * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Every button can be hit with a finger */
+.gmodx-page button,
+.gmodx-ask button {
+    min-height: 2.5rem;
+}
+.gmodx-moving progress {
+    display: block;
+    width: 100%;
+    height: 0.5rem;
+    margin-block: 0.5rem;
+    border: 0;
+    border-radius: 0.25rem;
+    overflow: hidden;
+    accent-color: var(--primary);
+}
+
+/* Lists of worlds, people, mods */
+.gmodx-rows > li {
+    border-top: 1px solid var(--border);
+    padding-block: 0.75rem;
+}
+.gmodx-rows > li:first-child {
+    border-top: 0;
+}
+.gmodx-row > .gmodx-dot {
+    margin: 0;
+}
+.gmodx-title {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+.gmodx-doing {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.gmodx-line {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+.gmodx-line > label {
+    font-weight: 500;
+}
+.gmodx-line input:not([type='checkbox']) {
+    width: 100%;
+}
+.gmodx-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+.gmodx-facts dd {
+    flex-wrap: wrap;
+    font-size: 1.25rem;
+    overflow-wrap: anywhere;
+}
+.gmodx-colour {
+    height: 2.5rem;
+    padding: 0.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: none;
+    cursor: pointer;
+}
+
+/* What follows a row, a list or a field in a card keeps its distance. A dialog and a form in columns have a gap of their own. */
+.gmodx-stack :is(.gmodx-row, .gmodx-rows, .gmodx-facts, .gmodx-bar, .gmodx-line, .gmodx-moving) + :not(.gmodx-ask > *, .gmodx-stack > *, .gmodx-rows > *, .gmodx-row > *, .gmodx-grow > *) {
+    margin-top: 0.75rem;
+}
+.gmodx-title > .gmodx-tag {
+    margin-inline-start: 0.75rem;
+}
+.gmodx-line > .gmodx-quiet {
+    margin-top: 0;
+}
+.gmodx-short {
+    max-width: 26rem;
+}
+.gmodx-line > button {
+    align-self: flex-start;
+}
+.gmodx-row .gmodx-quiet.gmodx-cap::first-letter {
+    text-transform: uppercase;
+}
+.gmodx-quiet:empty {
+    display: none;
+}
+
+/* What is being done right now, above the tabs' content */
+.gmodx-now {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--card);
+}
+.gmodx-now > .gmodx-dot {
+    margin: 0;
+}
+.gmodx-pairs {
+    display: grid;
+    gap: 0.75rem 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+    margin-block: 0.5rem;
+}
+.gmodx-pairs dt {
+    color: var(--gmodx-quiet);
+    font-size: 0.875rem;
+}
+.gmodx-pairs dd {
+    overflow-wrap: anywhere;
+}
+.gmodx-small[aria-pressed='true'] {
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+}
+.gmodx-area {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--foreground);
+    font-family: var(--font-mono, monospace);
+    font-size: 0.8125rem;
+}
+.gmodx-how {
+    display: grid;
+    gap: 0.5rem;
+    margin-block: 0.75rem;
+    padding-inline-start: 1.25rem;
+    list-style: disc;
+    font-size: 0.9375rem;
+}
+.gmodx-time {
+    display: flex;
+    gap: 0.5rem;
+}
+.gmodx-chart {
+    margin-block: 0.75rem;
+}
+.gmodx-chart svg {
+    display: block;
+    width: 100%;
+    height: 7.5rem;
+    border-block-end: 1px solid var(--border);
+}
+.gmodx-chart path,
+.gmodx-chart line {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+}
+.gmodx-chart line {
+    stroke: #d99a2b;
+    stroke-width: 1;
+    stroke-dasharray: 5 4;
+}
+.gmodx-chart .gmodx-chart-limit {
+    stroke: var(--destructive);
+}
+.gmodx-chart figcaption {
+    /* The curve runs from left to right in every language, so its times do too. */
+    direction: ltr;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.375rem;
+    color: var(--gmodx-quiet);
+    font-size: 0.8125rem;
+}
+.gmodx-ask > button {
+    align-self: start;
+}
+
+.gmodx-page button + .gmodx-quiet {
+    margin-block-start: 0.75rem;
+}
+.gmodx-small {
+    flex: none;
+    white-space: nowrap;
+}
+.gmodx-page p + .gmodx-ask {
+    margin-top: 0.75rem;
+}
+.gmodx-part .gmodx-line {
+    max-width: 32rem;
+}
+.gmodx-chart figcaption > * {
+    unicode-bidi: plaintext;
+}
+
+.gmodx-picks + .gmodx-line,
+.gmodx-bar + button,
+.gmodx-bar + .gmodx-moving,
+.gmodx-rows + button {
+    margin-top: 0.75rem;
+}
+.gmodx-field:first-child {
+    border-top: 0;
+}
+
+/* Errors of an addon: the place and the words of the game under each other */
+.gmodx-error {
+    border-top: 1px solid var(--border);
+    padding-block: 0.625rem;
+}
+.gmodx-errors {
+    width: 100%;
+}
+.gmodx-days {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.gmodx-stack .gmodx-line + .gmodx-line {
+    margin-top: 0.75rem;
+}
+
+.gmodx-row > .gmodx-errors {
+    flex: 0 0 100%;
+}
+.gmodx-small + .gmodx-bar,
+.gmodx-stack label + .gmodx-row,
+.gmodx-stack div + .gmodx-row {
+    margin-top: 0.75rem;
+}
+.gmodx-page label,
+[role='dialog'][data-garrysmod] label {
+    text-transform: none;
+}
+
+/* The panel's dialogs align their text to the left in every language, and a long name in the heading would push out of them. */
+.gmodx-ask,
+[role='dialog'][data-garrysmod] :is(h2, h3) {
+    text-align: start;
+}
+[role='dialog'][data-garrysmod] :is(h2, h3) {
+    overflow-wrap: anywhere;
+}
+[role='dialog'][data-garrysmod='rtl'] {
+    direction: rtl;
+}
+/* The hidden field for a file stands between the two. */
+.gmodx-stack input[type='file'] + * {
+    margin-top: 0.75rem;
+}
+/* The panel's sign of a warning has its gap on the right only. */
+.gmodx-page[dir='rtl'] [role='alert'] > svg {
+    margin-inline: 0 0.75rem;
+}
+/* On small screens the panel's own bar lies at the bottom of the window. */
+@media (max-width: 1023px) {
+    .gmodx-save {
+        bottom: 4.75rem;
+    }
+}
+/* The panel keeps room for the closing cross right of the title, in Arabic it is on the left. */
+[role='dialog'][data-garrysmod='rtl'] :is(h2, h3) {
+    padding-inline: 0 1rem;
+}
+/* A form that a switch opens keeps its distance from the switch. */
+.gmodx-page label + .gmodx-ask,
+.gmodx-page :has(> [role='switch']) + .gmodx-ask {
+    margin-top: 0.75rem;
+}

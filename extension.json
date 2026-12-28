@@ -1,0 +1,20 @@
+{
+  "id": "garrysmod",
+  "name": "Garry's Mod",
+  "version": "1.0.0",
+  "author": "Zrzur",
+  "license": "PolyForm-Perimeter-1.0.0",
+  "icon": "art/icon.png",
+  "description": "Everything a Garry's Mod server needs in one place: Lua errors by addon, settings as a form, Workshop and folder addons, what players download, game modes, maps, players and bans, ULX admins, copies of the data and planned restarts.",
+  "provider": "GarrysMod\\GarrysModProvider",
+  "autoload": { "GarrysMod\\": "php/" },
+  "requires": { "panel": "^2.0", "php": "^8.3", "sdk": "^2.0" },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "prefix": "gmodx",
+    "screens": [
+      { "id": "main", "area": "server", "path": "garrysmod", "permission": ["ext.garrysmod.view"], "when": { "runtime": true }, "nav": { "label": "Garry's Mod", "icon": "wrench", "order": 47 } }
+    ]
+  }
+}
